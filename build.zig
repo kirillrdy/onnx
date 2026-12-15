@@ -137,14 +137,6 @@ pub fn build(b: *std.Build) void {
                 .target = target,
                 .optimize = optimize,
             });
-            driver_mod.addIncludePath(b.path("src/metal"));
-            const bindings = b.addTranslateC(.{
-                .root_source_file = b.path("src/metal/bridge.h"),
-                .target = target,
-                .optimize = optimize,
-            });
-            driver_mod.addImport("c", bindings.createModule());
-            driver_mod.addCSourceFile(.{ .file = b.path("src/metal/bridge.m"), .flags = &.{"-fobjc-arc"} });
             driver_mod.link_libc = true;
             driver_mod.linkSystemLibrary("objc", .{});
             driver_mod.linkFramework("Foundation", .{});
